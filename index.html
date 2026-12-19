@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Golden Hours - We bring the crowd when it's quiet</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>🌅 Golden Hours</h1><p>We bring the crowd when it's quiet</p><p>Breakfast | Early Dinner | Spa & Massage | Leisure & Adventure</p></header>
+<nav><a href="#packages">Packages</a> | <a href="#book">Book</a> | <a href="#feed">Posts</a> | <a href="business.html">For Businesses</a> | <a href="admin.html">Admin</a> | <a href="login.html" style="background:#f5a623;padding:5px 10px;border-radius:5px">Login / Sign Up</a></nav>
+<div class="card" style="text-align:center"><p>Welcome, <b id="welcomeUser">Guest</b> | <a href="login.html">Login</a> | <a href="#" onclick="logout()">Logout</a></p></div>
+
+<div class="card" id="packages"><h2>Our Set Packages</h2><div id="packageList"></div></div>
+
+<div class="card" id="book">
+<h2>Book a Package</h2>
+<input id="custName" placeholder="Your Name">
+<input id="custPhone" placeholder="Phone / WhatsApp">
+<label>Choose Business Member:</label>
+<select id="bizSelect">
+<option value="0">Hartbeespoort Restaurant</option>
+<option value="1">Harties Grill</option>
+<option value="2">Golden Spa</option>
+<option value="3">Harties Dam Boat Cruise</option>
+</select>
+<label>Choose Package:</label>
+<select id="packageSelect"></select>
+<input type="date" id="bookDate">
+<input id="discountCode" placeholder="Discount Code e.g. GOLDEN20 (optional)">
+<button onclick="bookNow()">Book Now</button>
+<p id="bookMsg"></p>
+</div>
+
+<div class="card" id="feed"><h2>📣 Posts From Us & All Our Members</h2><div id="feedList"></div></div>
+
+<footer>© 2026 Golden Hours — We bring the crowd when it's quiet<br>Created by <b>Matlou Anthea Mathekga</b></footer>
+<script>
+let packages=[
+ {name:"Golden Breakfast",price:99,biz:0},
+ {name:"Early Dinner Special",price:149,biz:1},
+ {name:"Spa & Massage - 60min",price:299,biz:2},
+ {name:"Leisure Adventure - Boat Cruise",price:199,biz:3}
+];
+let bookings=JSON.parse(localStorage.getItem('gh_bookings')||'[]');
+function render(){
+ let pHtml=""; let sHtml="";
+ packages.forEach((p,i)=>{ pHtml+=`<div class="card"><b>${p.name}</b><br><b>R${p.price}</b><br><button onclick="selectPackage(${i})">Book This</button></div>`; sHtml+=`<option value="${i}">${p.name} - R${p.price}</option>`; });
+ document.getElementById('packageList').innerHTML=pHtml;
+ document.getElementById('packageSelect').innerHTML=sHtml;
+ let posts=JSON.parse(localStorage.getItem('gh_posts')||'[]');
+ document.getElementById('feedList').innerHTML = posts.map(p=>`<p>📣 <b>${p.title}</b><br>${p.caption}</p>`).join('') || "No posts yet - check back soon!";
+}
+function selectPackage(i){ document.getElementById('packageSelect').value=i; document.getElementById('book').scrollIntoView(); }
+function bookNow(){
+ let name=document.getElementById('custName').value; let phone=document.getElementById('custPhone').value;
+ let pkg=document.getElementById('packageSelect').value; let date=document.getElementById('bookDate').value;
+ let code=document.getElementById('discountCode').value;
+ if(!name||!date){ alert('Please fill name and date'); return; }
+ let price=packages[pkg].price;
+ if(code.toUpperCase()=="GOLDEN20"){ price=Math.round(price*0.8); }
+ bookings.push({name:name,phone:phone,pkg:pkg,date:date,price:price,code:code});
+ localStorage.setItem('gh_bookings',JSON.stringify(bookings));
+ document.getElementById('bookMsg').innerText="Booked! "+name+" - R"+price+" - Thank you!";
+}
+let u=JSON.parse(localStorage.getItem('gh_user')||'null');
+if(u){ document.getElementById('welcomeUser').innerText=u.name+" ("+u.role+")"; document.getElementById('custName').value=u.name; }
+function logout(){ localStorage.removeItem('gh_user'); location.reload(); }
+render();
+</script>
+</body>
+</html>
