@@ -1,102 +1,27 @@
 <!DOCTYPE html>
 <html>
-<head><title>Golden Hours - Sign In</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<head><title>Golden Hours</title><meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-body{background:#fff;margin:0;font-family:system-ui,Arial,sans-serif}
-.top{background:#C87D55;text-align:center;padding:24px 12px}
-.top h1{color:#fff;letter-spacing:5px;margin:8px 0 0}
-.top p{color:#fff;font-size:11px;letter-spacing:2px;margin:4px 0}
-.logo{width:60px;height:60px;border-radius:50%;background:#fff;color:#C87D55;line-height:60px;font-size:24px;font-weight:900;margin:auto}
-.box{max-width:420px;margin:16px auto;padding:20px}
-.tabs{display:flex;gap:8px;margin-bottom:14px}
-.tab{flex:1;padding:11px;border-radius:12px;text-align:center;font-weight:700;cursor:pointer;background:#FDEFE6;color:#C87D55;font-size:13px}
-.tab.active{background:#E6B86A;color:#3B2F2F}
-.btn{display:block;padding:15px;border-radius:12px;text-decoration:none;font-weight:700;margin:10px 0;background:#E6B86A;color:#3B2F2F;text-align:center;font-size:15px;border:none;width:100%;cursor:pointer}
-.btn-outline{background:#fff!important;border:2px solid #C87D55!important;color:#C87D55!important}
-input,select{width:100%;padding:13px;margin:8px 0;border:2px solid #F5D9C8;border-radius:12px;font-size:15px;box-sizing:border-box}
-.footer{background:#C87D55;color:#fff;text-align:center;padding:16px;font-size:13px;margin-top:10px}
+body{background:#fff;margin:0;font-family:system-ui,Arial,sans-serif;text-align:center}
+.top{background:#C87D55;padding:36px 12px}
+.top h1{color:#fff;letter-spacing:6px;margin:10px 0 0;font-size:26px}
+.top p{color:#fff;margin:6px 0;font-size:12px;letter-spacing:2px}
+.logo{width:80px;height:80px;border-radius:50%;background:#fff;color:#C87D55;line-height:80px;font-size:30px;font-weight:900;margin:auto}
+.box{max-width:420px;margin:30px auto;padding:20px}
+.btn{display:block;background:#E6B86A;color:#3B2F2F;padding:18px;border-radius:14px;text-decoration:none;font-weight:800;font-size:18px;margin:14px 0}
+.small{color:#777;font-size:14px}
+.footer{background:#C87D55;color:#fff;padding:18px;font-size:13px;margin-top:30px}
 </style>
 </head>
 <body>
-<div class="top"><div class="logo">GH</div><h1>GOLDEN HOURS</h1><p>RESTAURANT • SPA • ADVENTURE</p><p style="font-weight:600">WE BRING THE CROWD WHEN IT'S QUIET</p></div>
-
+<div class="top"><div class="logo">GH</div><h1>GOLDEN HOURS</h1><p>RESTAURANT • SPA • ADVENTURE</p><p style="font-weight:700">WE BRING THE CROWD WHEN IT'S QUIET</p></div>
 <div class="box">
-<h2 style="margin:0;color:#C87D55;text-align:center">Welcome to Golden Hours</h2>
-<p style="text-align:center;color:#777;font-size:14px">Please sign in to continue</p>
-
-<div class="tabs">
-<div id="tCust" class="tab active" onclick="show('cust')">Customer Sign In</div>
-<div id="tBus" class="tab" onclick="show('bus')">Business Sign In</div>
-<div id="tAdmin" class="tab" onclick="show('admin')">Administrator</div>
+<h2 style="color:#C87D55">Welcome to Golden Hours</h2>
+<p class="small">Eat • Relax • Explore • Enjoy<br>in Schoemansville, Hartbeespoort</p>
+<a class="btn" href="home.html">Continue to Golden Hours →</a>
+<p class="small">No login. No password. Just tap and book.</p>
+<p><a href="about.html" style="color:#C87D55;text-decoration:none">About Us</a> | <a href="contact.html" style="color:#C87D55;text-decoration:none">Contact Us</a></p>
 </div>
-
-<!-- CUSTOMER -->
-<div id="custBox">
-<input id="cName" placeholder="Your Name">
-<input id="cPhone" placeholder="Phone Number">
-<input id="cPass" type="password" placeholder="Password - any 4 numbers">
-<button class="btn" onclick="goHome('cName','Customer')">Customer Sign In</button>
-</div>
-
-<!-- BUSINESS -->
-<div id="busBox" style="display:none">
-<input id="bName" placeholder="Business Name">
-<input id="bPhone" placeholder="Phone Number">
-<input id="bPass" type="password" placeholder="Password - any 4 numbers">
-<button class="btn" onclick="goHome('bName','Business')">Business Sign In</button>
-</div>
-
-<!-- ADMIN -->
-<div id="adminBox" style="display:none">
-<input id="aEmail" placeholder="Admin Email">
-<input id="aPass" type="password" placeholder="Admin Password">
-<button class="btn" onclick="adminLogin()">Administrator Sign In</button>
-<p id="aMsg" style="text-align:center;font-weight:bold"></p>
-<p style="text-align:center;font-size:13px;color:#777">Demo: admin@goldenhours.co.za / admin123</p>
-</div>
-
-<hr style="border:1px solid #FDEFE6;margin:18px 0">
-<p style="text-align:center;color:#777;font-size:14px">New to Golden Hours?</p>
-<input id="rName" placeholder="Full Name - for new account">
-<input id="rPhone" placeholder="Phone - for new account">
-<button class="btn btn-outline" onclick="createAcc()">Create Account</button>
-<hr style="border:1px solid #FDEFE6;margin:18px 0">
-<p style="text-align:center"><a href="about.html" style="color:#C87D55;text-decoration:none">About Golden Hours</a> | <a href="contact.html" style="color:#C87D55;text-decoration:none">Contact Us</a></p>
-<a class="btn" href="home.html">Continue to Golden Hours</a>
-<p id="msg" style="text-align:center;font-weight:bold"></p>
-</div>
-
 <div class="footer">© 2026 Golden Hours<br>Golden Hours Team</div>
-<script>
-function show(t){
-  document.getElementById('custBox').style.display=t=='cust'?'block':'none';
-  document.getElementById('busBox').style.display=t=='bus'?'block':'none';
-  document.getElementById('adminBox').style.display=t=='admin'?'block':'none';
-  document.getElementById('tCust').classList.toggle('active',t=='cust');
-  document.getElementById('tBus').classList.toggle('active',t=='bus');
-  document.getElementById('tAdmin').classList.toggle('active',t=='admin');
-}
-function goHome(nameId,type){
-  let n=document.getElementById(nameId).value.trim();
-  if(!n){alert('Please type your Name');return;}
-  localStorage.setItem('gh_current',JSON.stringify({name:n,type:type}));
-  document.getElementById('msg').innerText='Welcome '+n+'! Going to Home...';
-  setTimeout(()=>window.location.href='home.html',600);
-}
-function createAcc(){
-  let n=document.getElementById('rName').value.trim();
-  let ph=document.getElementById('rPhone').value.trim();
-  if(!n||!ph){alert('Type Name and Phone for new account');return;}
-  localStorage.setItem('gh_current',JSON.stringify({name:n,phone:ph,type:'Customer'}));
-  document.getElementById('msg').innerText='Account created! Welcome '+n+'!';
-  setTimeout(()=>window.location.href='home.html',600);
-}
-function adminLogin(){
-  let e=document.getElementById('aEmail').value.trim().toLowerCase();
-  let p=document.getElementById('aPass').value;
-  if(e=='admin@goldenhours.co.za'&&p=='admin123'){localStorage.setItem('gh_current',JSON.stringify({name:'Admin',type:'Admin'}));window.location.href='admin.html';}
-  else{document.getElementById('aMsg').innerText='Wrong Admin login. Use admin@goldenhours.co.za / admin123';}
-}
-</script>
 </body>
 </html>
