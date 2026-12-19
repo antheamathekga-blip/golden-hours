@@ -35,13 +35,22 @@
 <input id="bookPeople" type="number" placeholder="How many people? e.g. 2">
 <input id="bookNotes" placeholder="Any notes? e.g. No pork, need transport">
 <button onclick="sendBooking()" style="width:100%;background:#25D366;font-size:18px;padding:15px;margin-top:10px">✅ SEND BOOKING</button>
+<div id="bookResult" style="display:none;background:#e8ffe8;border:2px solid #25D366;padding:15px;margin-top:15px;border-radius:10px">
+<p style="font-weight:bold;color:#0a5c0a">✅ Booking ready! If WhatsApp did not open:</p>
+<p>1. Tap button below to open WhatsApp Group</p>
+<a id="waGroupBtn" href="https://chat.whatsapp.com/BhfKRYK8t649wZmoO7nf5H" target="_blank" style="display:block;background:#25D366;color:white;text-align:center;padding:12px;border-radius:8px;text-decoration:none;font-weight:bold;margin:10px 0">💬 OPEN WHATSAPP GROUP</a>
+<p>2. Copy this text and paste in group:</p>
+<textarea id="copyText" readonly style="width:100%;height:140px"></textarea>
+<button onclick="copyAgain()" style="width:100%">📋 COPY TEXT AGAIN</button>
+<p style="font-size:12px">Email has also been sent to Golden Hours team.</p>
+</div>
 <p id="bookMsg" style="text-align:center;font-weight:bold"></p>
-<p style="text-align:center;font-size:12px;color:#777">Your booking will be sent to Golden Hours team (Anthea + Jorison) on WhatsApp & Email.</p>
 </div>
 <footer>© 2026 Golden Hours — Created by <b>Golden Hours Team</b></footer>
 <script>
 let packages=["Golden Breakfast","Early Dinner Special","Spa & Jacuzzi","Cableway Adventure","Golden Drinks Special"];
 function bookPkg(i){ document.getElementById('packageSelect').value=i; window.scrollTo(0,document.body.scrollHeight); }
+function copyAgain(){ let t=document.getElementById('copyText'); t.select(); navigator.clipboard.writeText(t.value); alert('Copied! Now paste in WhatsApp Group'); }
 async function sendBooking(){
   let name=document.getElementById('custName').value.trim();
   let phone=document.getElementById('custPhone').value.trim();
@@ -55,21 +64,21 @@ async function sendBooking(){
   b.push({name:name,phone:phone,pkg:document.getElementById('packageSelect').value,date:date,special:special});
   localStorage.setItem('gh_bookings',JSON.stringify(b));
 
-  // Message for WhatsApp Group - goes to BOTH
   let plainMsg = "🌅 NEW GOLDEN HOURS BOOKING\n\n👤 Name: "+name+"\n📞 Phone: "+phone+"\n🎁 Package: "+pkg+"\n🔥 Special: "+special+"\n📅 Date: "+date+"\n👥 People: "+people+"\n📝 Notes: "+notes+"\n\nPlease confirm my booking";
+  let encoded = encodeURIComponent(plainMsg);
 
-  // 1. Copy to clipboard automatically
+  // Show copy box on screen - backup if WhatsApp doesn't open
+  document.getElementById('bookResult').style.display='block';
+  document.getElementById('copyText').value=plainMsg;
+  document.getElementById('bookMsg').innerText="Opening WhatsApp... If it doesn't open, tap OPEN WHATSAPP GROUP below, then PASTE.";
   try{ await navigator.clipboard.writeText(plainMsg); }catch(e){}
 
-  // 2. Send Email automatically to you (no click needed)
-  let form=document.createElement('form');
-  form.method='POST'; form.action='https://formsubmit.co/antheamathekga@gmail.com'; form.style.display='none';
-  form.innerHTML='<input name="Booking" value="NEW BOOKING - '+pkg+' | '+special+' | Name: '+name+' | Phone: '+phone+' | Date: '+date+' | People: '+people+' | Notes: '+notes+'"><input name="_subject" value="New Golden Hours Booking - '+pkg+'"><input name="_captcha" value="false"><input name="_template" value="table">';
-  document.body.appendChild(form); form.submit();
+  // Send Email in BACKGROUND - does NOT leave page anymore
+  fetch("https://formsubmit.co/ajax/antheamathekga@gmail.com", {method:"POST", headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify({Booking: "NEW BOOKING - "+pkg+" | "+special+" | Name: "+name+" | Phone: "+phone+" | Date: "+date+" | People: "+people+" | Notes: "+notes, _subject: "New Golden Hours Booking - "+pkg, _template:"table"})}).catch(()=>{});
 
-  // 3. Open YOUR WhatsApp Group - goes to BOTH Anthea + Jorison
-  document.getElementById('bookMsg').innerText="✅ Booking copied! Opening WhatsApp Group... Just PASTE + SEND in the group!";
-  setTimeout(()=>{ window.open("https://chat.whatsapp.com/BhfKRYK8t649wZmoO7nf5H", "_blank"); }, 800);
+  // Open WhatsApp Group - FIRST, no page reload
+  window.open("https://chat.whatsapp.com/BhfKRYK8t649wZmoO7nf5H", "_blank");
+  window.scrollTo(0,document.body.scrollHeight);
 }
 </script>
 </body>
