@@ -1,0 +1,4 @@
+<!DOCTYPE html><html><head><title>Customer Login</title><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="style.css"></head>
+<body><header style="background:#1a1a1a;padding:20px;text-align:center"><h1 style="color:white">👤 Customer Login</h1></header>
+<div class="card" style="max-width:400px;margin:20px auto;text-align:center"><input id="n" placeholder="Your Name"><input id="p" placeholder="Phone"><input id="pw" type="password" placeholder="Password"><button style="width:100%" onclick="go()">Login as Customer</button><p><a href="index.html">← Back</a></p></div>
+<script>function go(){ let name=document.getElementById('n').value; if(!name){alert('Enter name');return;} localStorage.setItem('gh_user',JSON.stringify({name:name,role:'customer'})); window.location.href='home.html'; }</script></body></html>
