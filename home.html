@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head><title>Golden Hours - Home</title><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="style.css">
+<style>
+.slideshow{position:relative;height:300px;overflow:hidden;border-radius:15px;margin:15px}
+.slideshow img{position:absolute;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s}
+.slideshow img.active{opacity:1}
+.btn-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px}
+.btn-grid button{padding:20px;font-size:16px;border-radius:15px}
+</style>
+</head>
+<body>
+<header style="background:#1a1a1a;padding:20px;text-align:center"><h1 style="color:white">🌅 GOLDEN HOURS</h1><p style="color:#f5a623">What do you want to do today?</p><p style="color:white">Welcome, <b id="wu">Guest</b> | <a href="index.html" style="color:white">Logout</a></p></header>
+<div class="slideshow" id="slideBox">
+<img src="hero.jpeg" class="active"><img src="food.jpeg"><img src="cableway1.jpeg"><img src="spa1.jpeg"><img src="drink.jpeg">
+</div>
+<div class="btn-grid">
+<button onclick="window.location.href='gallery.html'">📸<br>Gallery<br><small>See Pictures</small></button>
+<button onclick="window.location.href='packages.html'">🎁<br>Packages<br><small>Book Interest</small></button>
+<button onclick="window.location.href='about.html'">ℹ️<br>About Us<br><small>Our Background</small></button>
+<button onclick="window.location.href='contact.html'">📞<br>Contact Us<br><small>Calls & WhatsApp</small></button>
+<button onclick="window.location.href='business.html'">🏪<br>Business<br><small>For Business Owners</small></button>
+<button onclick="window.location.href='admin.html'">🔐<br>Admin<br><small>Golden Hours Team</small></button>
+</div>
+<footer>© 2026 Golden Hours — Created by <b>Matlou Anthea Mathekga</b></footer>
+<script>
+let slides=document.querySelectorAll('#slideBox img'); let cur=0;
+setInterval(()=>{ slides[cur].classList.remove('active'); cur=(cur+1)%slides.length; slides[cur].classList.add('active'); },3000);
+let u=JSON.parse(localStorage.getItem('gh_user')||'null'); if(u){ document.getElementById('wu').innerText=u.name; }
+</script>
+</body>
+</html>
