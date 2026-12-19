@@ -1,0 +1,6 @@
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open('gh-v1').then(c => c.addAll(['./','./index.html','./home.html','./about.html','./gallery.html','./packages.html','./contact.html','./style.css'])));
+});
+self.addEventListener('fetch', e => {
+  e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));
+});
