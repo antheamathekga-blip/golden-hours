@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head><title>Packages - Golden Hours</title><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header style="background:#1a1a1a;padding:20px;text-align:center"><h1 style="color:white">🎁 Packages</h1></header>
+<nav><a href="home.html">Home</a> | <a href="gallery.html">Gallery</a> | <a href="packages.html">Packages</a> | <a href="contact.html">Contact</a></nav>
+<div class="card"><img src="food.jpeg"><h3>Golden Breakfast</h3><button onclick="bookPkg(0)">Book Interest</button></div>
+<div class="card"><img src="dinner.jpeg"><h3>Early Dinner Special</h3><button onclick="bookPkg(1)">Book Interest</button></div>
+<div class="card"><img src="spa1.jpeg"><h3>Spa & Jacuzzi</h3><button onclick="bookPkg(2)">Book Interest</button></div>
+<div class="card"><img src="cableway1.jpeg"><h3>Cableway Adventure</h3><button onclick="bookPkg(3)">Book Interest</button></div>
+<div class="card"><img src="drink.jpeg"><h3>Golden Drinks Special</h3><button onclick="bookPkg(4)">Book Interest</button></div>
+<div class="card"><h2>Book Your Interest</h2><input id="custName" placeholder="Your Name"><input id="custPhone" placeholder="Phone / WhatsApp"><select id="packageSelect"><option value="0">Golden Breakfast</option><option value="1">Early Dinner Special</option><option value="2">Spa & Jacuzzi</option><option value="3">Cableway Adventure</option><option value="4">Golden Drinks Special</option></select><input type="date" id="bookDate"><button onclick="bookNow()">Send Booking Interest</button><p id="bookMsg"></p></div>
+<footer>© 2026 Golden Hours — Created by <b>Matlou Anthea Mathekga</b></footer>
+<script>
+let packages=["Golden Breakfast","Early Dinner Special","Spa & Jacuzzi","Cableway Adventure","Golden Drinks Special"];
+function bookPkg(i){ document.getElementById('packageSelect').value=i; window.scrollTo(0,document.body.scrollHeight); }
+function bookNow(){ let name=document.getElementById('custName').value; let date=document.getElementById('bookDate').value; if(!name||!date){alert('Fill name and date');return;} let b=JSON.parse(localStorage.getItem('gh_bookings')||'[]'); b.push({name:name,phone:document.getElementById('custPhone').value,pkg:document.getElementById('packageSelect').value,date:date}); localStorage.setItem('gh_bookings',JSON.stringify(b)); document.getElementById('bookMsg').innerText="Thank you "+name+"! We got your interest for "+packages[document.getElementById('packageSelect').value]; }
+</script>
+</body>
+</html>
