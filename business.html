@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head><title>Golden Hours - Business Dashboard</title><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="style.css"></head>
+<body>
+<script>
+let bUser=JSON.parse(localStorage.getItem('gh_user')||'null');
+if(!bUser || (bUser.role!='business' && bUser.role!='admin')){ window.location.href='login.html'; }
+</script>
+<header style="background:#1a1a1a;padding:20px;text-align:center"><h1 style="color:white">🏪 Golden Hours - Business Dashboard</h1><p style="color:#f5a623">Reports on everything</p><p style="color:white">Welcome, <b id="bizWelcome"></b> | <a href="index.html" style="color:white">Home</a> | <a href="#" onclick="localStorage.removeItem('gh_user');window.location.href='login.html'" style="color:white">Logout</a></p></header>
+<div class="card"><label>Choose Your Business:</label><select id="bizSelect" onchange="loadBiz()"><option value="0">Hartbeespoort Restaurant</option><option value="1">Harties Grill</option><option value="2">Golden Spa</option><option value="3">Harties Cableway / Adventure</option></select></div>
+<div class="card"><h2>📊 Your Report</h2><p>Customers: <b id="bizCustomers">0</b></p><p>Money: <b id="bizMoney">R0</b></p><p>Upcoming Bookings: <b id="bizUpcoming">0</b></p></div>
+<div class="card"><h2>📅 Your Bookings</h2><table><tr><th>Customer</th><th>Package</th><th>Date</th><th>Amount</th></tr><tbody id="bizBookings"></tbody></table></div>
+<div class="card"><h2>🙋 Request Staffing</h2><p>Staff quit / bunked? We cover you.</p><input id="staffNeed" placeholder="e.g. Need 2 waiters today"><input type="date" id="staffDate"><button onclick="reqStaff()">Request Staff</button></div>
+<div class="card"><h2>📦 Request Supplier Support</h2><input id="supNeed" placeholder="e.g. Need fresh vegetables supplier"><button onclick="reqSupplier()">Request Supplier</button></div>
+<div class="card"><h2>🛠️ Request System Support</h2><input id="supportIssue" placeholder="e.g. My POS system is down"><button onclick="reqSupport()">Request Support</button></div>
+<div class="card"><h2>📣 Your Posts</h2><div id="bizPosts"></div><input id="myPost" placeholder="Write a post for customers"><button onclick="addBizPost()">Post</button></div>
+<footer>© 2026 Golden Hours — We bring the crowd when it's quiet<br>Created by <b>Matlou Anthea Mathekga</b></footer>
+<script>
+let packages=[{name:"Golden Breakfast",price:99,biz:0},{name:"Early Dinner Special",price:149,biz:1},{name:"Spa & Jacuzzi - 60min",price:299,biz:2},{name:"Spa Luxury - Full Experience",price:399,biz:2},{name:"Cableway Adventure",price:199,biz:3},{name:"Golden Drinks Special",price:99,biz:1}];
+document.getElementById('bizWelcome').innerText=bUser.name;
+function loadBiz(){
+ let biz=parseInt(document.getElementById('bizSelect').value);
+ let bookings=JSON.parse(localStorage.getItem('gh_bookings')||'[]');
+ let my=bookings.filter(b=>packages[b.pkg]?.biz==biz);
+ document.getElementById('bizCustomers').innerText=my.length;
+ let total=0; my.forEach(b=>total+=b.price||packages[b.pkg].price);
+ document.getElementById('bizMoney').innerText="R"+total;
+ document.getElementById('bizUpcoming').innerText=my.length;
+ document.getElementById('bizBookings').innerHTML=my.map(b=>`<tr><td>${b.name}</td><td>${packages[b.pkg].name}</td><td>${b.date}</td><td>R${b.price||packages[b.pkg].price}</td></tr>`).join('')||"<tr><td colspan='4'>No bookings yet</td></tr>";
+ let posts=JSON.parse(localStorage.getItem('gh_posts')||'[]'); document.getElementById('bizPosts').innerHTML=posts.map(p=>`<p>📣 <b>${p.title}</b> - ${p.caption}</p>`).join('')||"No posts yet";
+}
+function getBizName(){ return document.getElementById('bizSelect').options[document.getElementById('bizSelect').selectedIndex].text; }
+function reqStaff(){ let a=JSON.parse(localStorage.getItem('gh_staff_req')||'[]'); a.push({biz:getBizName(),need:document.getElementById('staffNeed').value,date:document.getElementById('staffDate').value}); localStorage.setItem('gh_staff_req',JSON.stringify(a)); alert('Staff request sent to Golden Hours!'); }
+function reqSupplier(){ let a=JSON.parse(localStorage.getItem('gh_supplier_req')||'[]'); a.push({biz:getBizName(),need:document.getElementById('supNeed').value}); localStorage.setItem('gh_supplier_req',JSON.stringify(a)); alert('Supplier request sent!'); }
+function reqSupport(){ let a=JSON.parse(localStorage.getItem('gh_support')||'[]'); a.push({biz:getBizName(),issue:document.getElementById('supportIssue').value}); localStorage.setItem('gh_support',JSON.stringify(a)); alert('Support ticket sent!'); }
+function addBizPost(){ let p=JSON.parse(localStorage.getItem('gh_posts')||'[]'); p.push({title:getBizName(),caption:document.getElementById('myPost').value}); localStorage.setItem('gh_posts',JSON.stringify(p)); loadBiz(); }
+loadBiz();
+</script>
+</body>
+</html>
