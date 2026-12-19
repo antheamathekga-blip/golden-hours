@@ -3,7 +3,12 @@
 <head><title>Golden Hours - Business Dashboard</title><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="style.css"></head>
 <body>
 <script>let bUser=JSON.parse(localStorage.getItem('gh_user')||'null'); if(!bUser || (bUser.role!='business' && bUser.role!='admin')){ window.location.href='login-business.html'; }</script>
-<header style="background:#1a1a1a;padding:20px;text-align:center"><h1 style="color:white">🏪 Golden Hours - Business Dashboard</h1><p style="color:#f5a623">Reports on everything</p><p style="color:white">Welcome, <b id="bizWelcome"></b> | <a href="home.html" style="color:white">Home</a> | <a href="#" onclick="localStorage.removeItem('gh_user');window.location.href='index.html'" style="color:white">Logout</a></p></header>
+<header style="background:linear-gradient(180deg,#3A1F00,#7A3A00);padding:20px;text-align:center">
+<div style="text-align:center">
+<div style="display:inline-block;width:60px;height:60px;border-radius:50%;background:linear-gradient(180deg,#FFC93C,#FF9A00);color:#2B1A0A;line-height:60px;font-size:24px;font-weight:900;border:3px solid #fff">GH</div>
+<div style="font-size:18px;font-weight:900;letter-spacing:4px;color:#fff;margin-top:6px">GOLDEN HOURS - BUSINESS</div>
+</div>
+<p style="color:#FFD98A">Reports on everything</p><p style="color:white">Welcome, <b id="bizWelcome"></b> | <a href="home.html" style="color:white">Home</a> | <a href="#" onclick="localStorage.removeItem('gh_user');window.location.href='index.html'" style="color:white">Logout</a></p></header>
 <div class="card"><label>Choose Your Business:</label><select id="bizSelect" onchange="loadBiz()"><option value="0">Hartbeespoort Restaurant</option><option value="1">Harties Grill</option><option value="2">Golden Spa</option><option value="3">Harties Cableway / Adventure</option></select></div>
 <div class="card"><h2>📊 Your Report</h2><p>Customers Interested: <b id="bizCustomers">0</b></p><p>Upcoming Bookings: <b id="bizUpcoming">0</b></p></div>
 <div class="card"><h2>📅 Your Bookings Interest</h2><table><tr><th>Customer</th><th>Package</th><th>Date</th></tr><tbody id="bizBookings"></tbody></table></div>
@@ -11,7 +16,7 @@
 <div class="card"><h2>📦 Request Supplier Support</h2><input id="supNeed" placeholder="e.g. Need fresh vegetables supplier"><button onclick="reqSupplier()">Request Supplier</button></div>
 <div class="card"><h2>🛠️ Request System Support</h2><input id="supportIssue" placeholder="e.g. My POS system is down"><button onclick="reqSupport()">Request Support</button></div>
 <div class="card"><h2>📣 Your Posts</h2><div id="bizPosts"></div><input id="myPost" placeholder="Write a post for customers"><button onclick="addBizPost()">Post</button></div>
-<footer>© 2026 Golden Hours — We bring the crowd when it's quiet<br>Created by <b>Matlou Anthea Mathekga</b></footer>
+<footer>© 2026 Golden Hours — We bring the crowd when it's quiet<br>Created by <b>Golden Hours Team</b></footer>
 <script>
 let packages=[{name:"Golden Breakfast",biz:0},{name:"Early Dinner Special",biz:1},{name:"Spa & Jacuzzi",biz:2},{name:"Cableway Adventure",biz:3},{name:"Golden Drinks Special",biz:1}];
 document.getElementById('bizWelcome').innerText=bUser.name;
