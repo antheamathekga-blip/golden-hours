@@ -1,38 +1,32 @@
 <!DOCTYPE html>
 <html>
-<head><title>Golden Hours - Home</title><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="style.css">
-<style>
-.slideshow{position:relative;height:300px;overflow:hidden;border-radius:15px;margin:15px;background:#000}
-.slideshow img{position:absolute;width:100%;height:100%;object-fit:contain;background:#000;opacity:0;transition:opacity 1s}
-.slideshow img.active{opacity:1}
-.btn-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px}
-.btn-grid button{padding:20px;font-size:16px;border-radius:15px}
-</style>
-</head>
+<head><title>Golden Hours - Admin</title><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="style.css"></head>
 <body>
+<script>let checkUser=JSON.parse(localStorage.getItem('gh_user')||'null'); if(!checkUser || checkUser.role!='admin'){ window.location.href='login-admin.html'; }</script>
 <header style="background:linear-gradient(180deg,#3A1F00,#7A3A00);padding:20px;text-align:center">
 <div style="text-align:center">
-<div style="display:inline-block;width:70px;height:70px;border-radius:50%;background:linear-gradient(180deg,#FFC93C,#FF9A00);color:#2B1A0A;line-height:70px;font-size:28px;font-weight:900;border:3px solid #fff">GH</div>
-<div style="font-size:20px;font-weight:900;letter-spacing:4px;color:#fff;margin-top:6px">GOLDEN HOURS</div>
-<div style="font-size:10px;letter-spacing:3px;color:#FFD98A">RESTAURANT • SPA • ADVENTURE</div>
+<div style="display:inline-block;width:60px;height:60px;border-radius:50%;background:linear-gradient(180deg,#FFC93C,#FF9A00);color:#2B1A0A;line-height:60px;font-size:24px;font-weight:900;border:3px solid #fff">GH</div>
+<div style="font-size:18px;font-weight:900;letter-spacing:4px;color:#fff;margin-top:6px">GOLDEN HOURS - ADMIN</div>
 </div>
-<p style="color:#FFD98A">What do you want to do today?</p><p style="color:white">Welcome, <b id="wu">Guest</b> | <a href="index.html" style="color:white">Logout</a></p></header>
-<div class="slideshow" id="slideBox">
-<img src="hero.jpeg" class="active"><img src="food.jpeg"><img src="cableway1.jpeg"><img src="spa1.jpeg"><img src="drink.jpeg">
-</div>
-<div class="btn-grid">
-<button onclick="window.location.href='gallery.html'">📸<br>Gallery<br><small>See Pictures</small></button>
-<button onclick="window.location.href='packages.html'">🎁<br>Packages<br><small>Book Interest</small></button>
-<button onclick="window.location.href='about.html'">ℹ️<br>About Us<br><small>Our Background</small></button>
-<button onclick="window.location.href='contact.html'">📞<br>Contact Us<br><small>Calls & WhatsApp</small></button>
-<button onclick="window.location.href='business.html'">🏪<br>Business<br><small>For Business Owners</small></button>
-<button onclick="window.location.href='admin.html'">🔐<br>Admin<br><small>Golden Hours Team</small></button>
-</div>
-<footer>© 2026 Golden Hours — Created by <b>Golden Hours Team</b></footer>
+<p style="color:#FFD98A">We bring the crowd when it's quiet</p><p style="color:white">Welcome, <b>Golden Hours Team</b> | <a href="home.html" style="color:white">Home</a> | <a href="#" onclick="localStorage.removeItem('gh_user');window.location.href='index.html'" style="color:white">Logout</a></p></header>
+<nav><button onclick="showTab('dashboard')">Analytics</button><button onclick="showTab('bookings')">Bookings</button><button onclick="showTab('logistics')">Logistics</button><button onclick="showTab('marketing')">Marketing</button><button onclick="showTab('hris')">HRIS + Staffing</button><button onclick="showTab('suppliers')">Suppliers</button><button onclick="showTab('support')">System Support</button></nav>
+<div id="dashboard" class="card tab"><h2>📊 Data Analytics</h2><p>Total Bookings Interest: <b id="totalBookings">0</b></p><p>Employees: <b id="totalEmp">0</b></p><p>Staff Requests: <b id="totalStaffReq">0</b></p><p>Support Tickets: <b id="totalSupport">0</b></p></div>
+<div id="bookings" class="card tab" style="display:none"><h2>📅 Bookings Interest</h2><table><tr><th>Customer</th><th>Package</th><th>Date</th></tr><tbody id="adminBookings"></tbody></table></div>
+<div id="logistics" class="card tab" style="display:none"><h2>🚗 Package Logistics</h2><input id="logBooking" placeholder="Booking / Customer"><input id="logTransport" placeholder="Transport"><input id="logGuide" placeholder="Guide / Staff"><button onclick="addLogistics()">Add Logistics</button><div id="logList"></div></div>
+<div id="marketing" class="card tab" style="display:none"><h2>📣 Marketing - Posts</h2><input id="postTitle" placeholder="Post Title"><input id="postText" placeholder="Caption"><button onclick="addPost()">Post</button><div id="postList"></div></div>
+<div id="hris" class="card tab" style="display:none"><h2>👥 HRIS + Staffing Solutions</h2><input id="empName" placeholder="Employee Name"><input id="empRole" placeholder="Role"><input id="empShift" placeholder="Shift"><button onclick="addEmployee()">Add Employee</button><div id="empList"></div><h3>Staff Requests from Businesses</h3><div id="staffReqList"></div></div>
+<div id="suppliers" class="card tab" style="display:none"><h2>📦 Suppliers Support</h2><input id="supName" placeholder="Supplier Name"><input id="supItem" placeholder="What they supply"><button onclick="addSupplier()">Add Supplier</button><div id="supList"></div><h3>Supplier Requests</h3><div id="supReqList"></div></div>
+<div id="support" class="card tab" style="display:none"><h2>🛠️ System Support</h2><div id="supportList"></div></div>
+<footer>© 2026 Golden Hours — We bring the crowd when it's quiet<br>Created by <b>Golden Hours Team</b></footer>
 <script>
-let slides=document.querySelectorAll('#slideBox img'); let cur=0;
-setInterval(()=>{ slides[cur].classList.remove('active'); cur=(cur+1)%slides.length; slides[cur].classList.add('active'); },3000);
-let u=JSON.parse(localStorage.getItem('gh_user')||'null'); if(u){ document.getElementById('wu').innerText=u.name; }
+function showTab(id){ document.querySelectorAll('.tab').forEach(t=>t.style.display='none'); document.getElementById(id).style.display='block'; }
+let packages=["Golden Breakfast","Early Dinner Special","Spa & Jacuzzi","Cableway Adventure","Golden Drinks Special"];
+function loadAdmin(){ let bookings=JSON.parse(localStorage.getItem('gh_bookings')||'[]'); document.getElementById('totalBookings').innerText=bookings.length; document.getElementById('adminBookings').innerHTML=bookings.map(b=>`<tr><td>${b.name}</td><td>${packages[b.pkg]||''}</td><td>${b.date}</td></tr>`).join('')||"<tr><td colspan='3'>No bookings yet</td></tr>"; let l=JSON.parse(localStorage.getItem('gh_logistics')||'[]'); document.getElementById('logList').innerHTML=l.map(x=>`<p>🚗 ${x.booking} | ${x.transport} | ${x.guide}</p>`).join(''); let p=JSON.parse(localStorage.getItem('gh_posts')||'[]'); document.getElementById('postList').innerHTML=p.map(x=>`<p>📣 <b>${x.title}</b> - ${x.caption}</p>`).join(''); let e=JSON.parse(localStorage.getItem('gh_employees')||'[]'); document.getElementById('totalEmp').innerText=e.length; document.getElementById('empList').innerHTML=e.map(x=>`<p>👤 ${x.name} - ${x.role} - ${x.shift}</p>`).join(''); let sr=JSON.parse(localStorage.getItem('gh_staff_req')||'[]'); document.getElementById('totalStaffReq').innerText=sr.length; document.getElementById('staffReqList').innerHTML=sr.map(x=>`<p>🙋 ${x.biz} needs ${x.need} on ${x.date}</p>`).join('')||"No requests"; let sup=JSON.parse(localStorage.getItem('gh_suppliers')||'[]'); document.getElementById('supList').innerHTML=sup.map(x=>`<p>📦 ${x.name} - ${x.item}</p>`).join(''); let sq=JSON.parse(localStorage.getItem('gh_supplier_req')||'[]'); document.getElementById('supReqList').innerHTML=sq.map(x=>`<p>📦 ${x.biz} needs: ${x.need}</p>`).join('')||"No requests"; let tk=JSON.parse(localStorage.getItem('gh_support')||'[]'); document.getElementById('totalSupport').innerText=tk.length; document.getElementById('supportList').innerHTML=tk.map(x=>`<p>🛠️ ${x.biz} - ${x.issue}</p>`).join('')||"No tickets"; }
+function addLogistics(){ let l=JSON.parse(localStorage.getItem('gh_logistics')||'[]'); l.push({booking:logBooking.value,transport:logTransport.value,guide:logGuide.value}); localStorage.setItem('gh_logistics',JSON.stringify(l)); loadAdmin(); }
+function addPost(){ let p=JSON.parse(localStorage.getItem('gh_posts')||'[]'); p.push({title:postTitle.value,caption:postText.value}); localStorage.setItem('gh_posts',JSON.stringify(p)); loadAdmin(); }
+function addEmployee(){ let e=JSON.parse(localStorage.getItem('gh_employees')||'[]'); e.push({name:empName.value,role:empRole.value,shift:empShift.value}); localStorage.setItem('gh_employees',JSON.stringify(e)); loadAdmin(); }
+function addSupplier(){ let s=JSON.parse(localStorage.getItem('gh_suppliers')||'[]'); s.push({name:supName.value,item:supItem.value}); localStorage.setItem('gh_suppliers',JSON.stringify(s)); loadAdmin(); }
+loadAdmin();
 </script>
 </body>
 </html>
