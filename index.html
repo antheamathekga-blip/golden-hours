@@ -20,7 +20,7 @@
 <nav><a href="#packages">Packages</a> | <a href="#book">Book</a> | <a href="#gallery">Gallery</a> | <a href="#feed">Posts</a> | <a href="business.html">For Businesses</a> | <a href="admin.html">Admin</a> | <a href="login.html" style="background:#f5a623;padding:5px 10px;border-radius:5px">Login / Sign Up</a></nav>
 
 <div class="hero-motion">
-<img src="hero.jpg" alt="Golden Hours">
+<img src="hero.jpeg" alt="Golden Hours">
 <div class="hero-text"><h1>🌅 Eat, Relax & Explore</h1><p style="font-size:18px">At Golden Prices — Before The Rush</p><button onclick="document.getElementById('packages').scrollIntoView()" style="background:#f5a623;border:none;padding:12px 20px;color:white;border-radius:8px;font-weight:bold">See Packages</button></div>
 </div>
 
@@ -29,12 +29,12 @@
 <div class="card" id="packages"><h2>Our Set Packages — Real Photos</h2><div id="packageList"></div></div>
 
 <div class="card" id="gallery"><h2>📸 Real Golden Hours Moments</h2>
-<img src="food.jpg" style="width:100%;height:200px;object-fit:cover;border-radius:10px"><br><br>
-<img src="drink.jpg" style="width:100%;height:200px;object-fit:cover;border-radius:10px"><br><br>
-<img src="cableway1.jpg" style="width:100%;height:200px;object-fit:cover;border-radius:10px"><br><br>
-<img src="cableway2.jpg" style="width:100%;height:200px;object-fit:cover;border-radius:10px"><br><br>
-<img src="spa1.jpg" style="width:100%;height:200px;object-fit:cover;border-radius:10px"><br><br>
-<img src="spa2.jpg" style="width:100%;height:200px;object-fit:cover;border-radius:10px">
+<img src="food.jpeg" style="width:100%;height:200px;object-fit:cover;border-radius:10px"><br><br>
+<img src="drink.jpeg" style="width:100%;height:200px;object-fit:cover;border-radius:10px"><br><br>
+<img src="cableway1.jpeg" style="width:100%;height:200px;object-fit:cover;border-radius:10px"><br><br>
+<img src="cableway2.jpeg" style="width:100%;height:200px;object-fit:cover;border-radius:10px"><br><br>
+<img src="spa1.jpeg" style="width:100%;height:200px;object-fit:cover;border-radius:10px"><br><br>
+<img src="spa2.jpeg" style="width:100%;height:200px;object-fit:cover;border-radius:10px">
 </div>
 
 <div class="card" id="book">
@@ -60,12 +60,12 @@ Created by <b style="color:#f5a623">Matlou Anthea Mathekga</b>
 </footer>
 <script>
 let packages=[
- {name:"Golden Breakfast",price:99,biz:0,img:"food.jpg"},
- {name:"Early Dinner Special",price:149,biz:1,img:"dinner.jpg"},
- {name:"Spa & Jacuzzi - 60min",price:299,biz:2,img:"spa1.jpg"},
- {name:"Spa Luxury - Full Experience",price:399,biz:2,img:"spa2.jpg"},
- {name:"Cableway Adventure",price:199,biz:3,img:"cableway1.jpg"},
- {name:"Golden Drinks Special",price:99,biz:1,img:"drink.jpg"}
+ {name:"Golden Breakfast",price:99,biz:0,img:"food.jpeg"},
+ {name:"Early Dinner Special",price:149,biz:1,img:"dinner.jpeg"},
+ {name:"Spa & Jacuzzi - 60min",price:299,biz:2,img:"spa1.jpeg"},
+ {name:"Spa Luxury - Full Experience",price:399,biz:2,img:"spa2.jpeg"},
+ {name:"Cableway Adventure",price:199,biz:3,img:"cableway1.jpeg"},
+ {name:"Golden Drinks Special",price:99,biz:1,img:"drink.jpeg"}
 ];
 let bookings=JSON.parse(localStorage.getItem('gh_bookings')||'[]');
 function render(){
