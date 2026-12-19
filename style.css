@@ -1,13 +1,15 @@
-body{font-family:Arial;margin:0;background:#fff8ec}
-header{background:#1a1a1a;color:white;padding:20px;text-align:center}
-nav{background:#333;color:white;padding:10px;text-align:center}
-nav a{color:white;margin:0 10px;text-decoration:none;font-weight:bold}
-nav button{background:#f5a623;border:none;padding:8px 12px;color:white;border-radius:5px;margin:3px;cursor:pointer}
-.card{background:white;margin:15px;padding:15px;border-radius:15px;box-shadow:0 2px 10px #ddd}
-.card img{width:100%;height:auto;object-fit:contain;background:#000;border-radius:10px;display:block}
-button{background:#f5a623;border:none;padding:10px 15px;color:white;border-radius:8px;cursor:pointer;font-weight:bold}
-input,select{padding:10px;margin:5px 0;width:95%;border-radius:8px;border:1px solid #ddd}
+body{font-family:Arial;margin:0;background:#FFF6E9;color:#2B1A0A}
+header{background:linear-gradient(180deg,#3A1F00,#7A3A00);color:white;padding:20px;text-align:center}
+nav{background:#5C2E00;color:white;padding:10px;text-align:center}
+nav a{color:#FFD98A;margin:0 10px;text-decoration:none;font-weight:bold}
+nav button{background:linear-gradient(90deg,#FF9A00,#FFC93C);border:none;padding:8px 12px;color:#2B1A0A;border-radius:20px;margin:3px;cursor:pointer;font-weight:bold}
+.card{background:#FFFFFF;margin:15px;padding:15px;border-radius:18px;box-shadow:0 4px 15px rgba(122,58,0,0.12);border:1px solid #FFE6B8}
+.card img{width:100%;height:auto;object-fit:contain;background:#FFF6E9;border-radius:12px;display:block}
+button{background:linear-gradient(90deg,#FF9A00,#FFC93C);border:none;padding:12px 16px;color:#2B1A0A;border-radius:25px;cursor:pointer;font-weight:bold;box-shadow:0 3px 8px rgba(255,154,0,0.35)}
+input,select{padding:12px;margin:6px 0;width:95%;border-radius:12px;border:1px solid #FFD98A;background:#FFFDF8}
 table{width:100%;border-collapse:collapse}
-td,th{border:1px solid #ddd;padding:8px;text-align:left}
-footer{background:#1a1a1a;color:white;text-align:center;padding:20px;margin-top:20px;font-size:14px}
-footer b{color:#f5a623}
+td,th{border:1px solid #FFE6B8;padding:8px;text-align:left}
+footer{background:linear-gradient(180deg,#3A1F00,#2B1A0A);color:white;text-align:center;padding:20px;margin-top:20px;font-size:14px}
+footer b{color:#FFC93C}
+h1,h2,h3{color:#3A1F00}
+a{color:#B45A00}
