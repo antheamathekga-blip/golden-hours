@@ -4,25 +4,45 @@
 <title>Golden Hours - We bring the crowd when it's quiet</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="style.css">
+<style>
+.hero-motion{position:relative;height:400px;overflow:hidden}
+.hero-motion img{width:100%;height:100%;object-fit:cover;animation:zoomMove 15s ease-in-out infinite alternate}
+@keyframes zoomMove{0%{transform:scale(1)}100%{transform:scale(1.15) translateX(-20px)}}
+.hero-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,0.55);padding:20px;border-radius:15px;color:white;text-align:center;width:85%}
+</style>
 </head>
 <body>
-<header><h1>🌅 Golden Hours</h1><p>We bring the crowd when it's quiet</p><p>Breakfast | Early Dinner | Spa & Massage | Leisure & Adventure</p></header>
-<nav><a href="#packages">Packages</a> | <a href="#book">Book</a> | <a href="#feed">Posts</a> | <a href="business.html">For Businesses</a> | <a href="admin.html">Admin</a> | <a href="login.html" style="background:#f5a623;padding:5px 10px;border-radius:5px">Login / Sign Up</a></nav>
+<header style="background:#1a1a1a;padding:25px;text-align:center">
+<div style="display:inline-block;background:#f5a623;color:#1a1a1a;width:70px;height:70px;border-radius:50%;line-height:70px;font-size:32px;font-weight:900">GH</div>
+<h1 style="color:white;margin:10px 0 5px;letter-spacing:2px">GOLDEN HOURS</h1>
+<p style="color:#f5a623;margin:0">WE BRING THE CROWD WHEN IT'S QUIET</p>
+</header>
+<nav><a href="#packages">Packages</a> | <a href="#book">Book</a> | <a href="#gallery">Gallery</a> | <a href="#feed">Posts</a> | <a href="business.html">For Businesses</a> | <a href="admin.html">Admin</a> | <a href="login.html" style="background:#f5a623;padding:5px 10px;border-radius:5px">Login / Sign Up</a></nav>
+
+<div class="hero-motion">
+<img src="hero.jpg" alt="Golden Hours">
+<div class="hero-text"><h1>🌅 Eat, Relax & Explore</h1><p style="font-size:18px">At Golden Prices — Before The Rush</p><button onclick="document.getElementById('packages').scrollIntoView()" style="background:#f5a623;border:none;padding:12px 20px;color:white;border-radius:8px;font-weight:bold">See Packages</button></div>
+</div>
+
 <div class="card" style="text-align:center"><p>Welcome, <b id="welcomeUser">Guest</b> | <a href="login.html">Login</a> | <a href="#" onclick="logout()">Logout</a></p></div>
 
-<div class="card" id="packages"><h2>Our Set Packages</h2><div id="packageList"></div></div>
+<div class="card" id="packages"><h2>Our Set Packages — Real Photos</h2><div id="packageList"></div></div>
+
+<div class="card" id="gallery"><h2>📸 Real Golden Hours Moments</h2>
+<img src="food.jpg" style="width:100%;height:200px;object-fit:cover;border-radius:10px"><br><br>
+<img src="drink.jpg" style="width:100%;height:200px;object-fit:cover;border-radius:10px"><br><br>
+<img src="cableway1.jpg" style="width:100%;height:200px;object-fit:cover;border-radius:10px"><br><br>
+<img src="cableway2.jpg" style="width:100%;height:200px;object-fit:cover;border-radius:10px"><br><br>
+<img src="spa1.jpg" style="width:100%;height:200px;object-fit:cover;border-radius:10px"><br><br>
+<img src="spa2.jpg" style="width:100%;height:200px;object-fit:cover;border-radius:10px">
+</div>
 
 <div class="card" id="book">
 <h2>Book a Package</h2>
 <input id="custName" placeholder="Your Name">
 <input id="custPhone" placeholder="Phone / WhatsApp">
 <label>Choose Business Member:</label>
-<select id="bizSelect">
-<option value="0">Hartbeespoort Restaurant</option>
-<option value="1">Harties Grill</option>
-<option value="2">Golden Spa</option>
-<option value="3">Harties Dam Boat Cruise</option>
-</select>
+<select id="bizSelect"><option value="0">Hartbeespoort Restaurant</option><option value="1">Harties Grill</option><option value="2">Golden Spa</option><option value="3">Harties Cableway / Adventure</option></select>
 <label>Choose Package:</label>
 <select id="packageSelect"></select>
 <input type="date" id="bookDate">
@@ -33,18 +53,24 @@
 
 <div class="card" id="feed"><h2>📣 Posts From Us & All Our Members</h2><div id="feedList"></div></div>
 
-<footer>© 2026 Golden Hours — We bring the crowd when it's quiet<br>Created by <b>Matlou Anthea Mathekga</b></footer>
+<footer style="background:#1a1a1a;color:white;text-align:center;padding:20px">
+<div style="display:inline-block;background:#f5a623;color:#1a1a1a;width:45px;height:45px;border-radius:50%;line-height:45px;font-size:20px;font-weight:900">GH</div><br><br>
+© 2026 Golden Hours — We bring the crowd when it's quiet<br>
+Created by <b style="color:#f5a623">Matlou Anthea Mathekga</b>
+</footer>
 <script>
 let packages=[
- {name:"Golden Breakfast",price:99,biz:0},
- {name:"Early Dinner Special",price:149,biz:1},
- {name:"Spa & Massage - 60min",price:299,biz:2},
- {name:"Leisure Adventure - Boat Cruise",price:199,biz:3}
+ {name:"Golden Breakfast",price:99,biz:0,img:"food.jpg"},
+ {name:"Early Dinner Special",price:149,biz:1,img:"dinner.jpg"},
+ {name:"Spa & Jacuzzi - 60min",price:299,biz:2,img:"spa1.jpg"},
+ {name:"Spa Luxury - Full Experience",price:399,biz:2,img:"spa2.jpg"},
+ {name:"Cableway Adventure",price:199,biz:3,img:"cableway1.jpg"},
+ {name:"Golden Drinks Special",price:99,biz:1,img:"drink.jpg"}
 ];
 let bookings=JSON.parse(localStorage.getItem('gh_bookings')||'[]');
 function render(){
  let pHtml=""; let sHtml="";
- packages.forEach((p,i)=>{ pHtml+=`<div class="card"><b>${p.name}</b><br><b>R${p.price}</b><br><button onclick="selectPackage(${i})">Book This</button></div>`; sHtml+=`<option value="${i}">${p.name} - R${p.price}</option>`; });
+ packages.forEach((p,i)=>{ pHtml+=`<div class="card"><img src="${p.img}" style="width:100%;height:180px;object-fit:cover;border-radius:10px"><br><b>${p.name}</b><br><b>R${p.price}</b><br><button onclick="selectPackage(${i})">Book This</button></div>`; sHtml+=`<option value="${i}">${p.name} - R${p.price}</option>`; });
  document.getElementById('packageList').innerHTML=pHtml;
  document.getElementById('packageSelect').innerHTML=sHtml;
  let posts=JSON.parse(localStorage.getItem('gh_posts')||'[]');
