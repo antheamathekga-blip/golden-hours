@@ -1,20 +1,38 @@
 <!DOCTYPE html>
 <html>
-<head><title>Packages - Golden Hours</title><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="style.css"></head>
+<head><title>Golden Hours - Login / Register</title><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#3A1F00"><link rel="stylesheet" href="style.css"></head>
 <body>
-<header style="background:#1a1a1a;padding:20px;text-align:center"><h1 style="color:white">🎁 Packages</h1></header>
-<nav><a href="home.html">Home</a> | <a href="gallery.html">Gallery</a> | <a href="packages.html">Packages</a> | <a href="contact.html">Contact</a></nav>
-<div class="card"><img src="food.jpeg"><h3>Golden Breakfast</h3><button onclick="bookPkg(0)">Book Interest</button></div>
-<div class="card"><img src="dinner.jpeg"><h3>Early Dinner Special</h3><button onclick="bookPkg(1)">Book Interest</button></div>
-<div class="card"><img src="spa1.jpeg"><h3>Spa & Jacuzzi</h3><button onclick="bookPkg(2)">Book Interest</button></div>
-<div class="card"><img src="cableway1.jpeg"><h3>Cableway Adventure</h3><button onclick="bookPkg(3)">Book Interest</button></div>
-<div class="card"><img src="drink.jpeg"><h3>Golden Drinks Special</h3><button onclick="bookPkg(4)">Book Interest</button></div>
-<div class="card"><h2>Book Your Interest</h2><input id="custName" placeholder="Your Name"><input id="custPhone" placeholder="Phone / WhatsApp"><select id="packageSelect"><option value="0">Golden Breakfast</option><option value="1">Early Dinner Special</option><option value="2">Spa & Jacuzzi</option><option value="3">Cableway Adventure</option><option value="4">Golden Drinks Special</option></select><input type="date" id="bookDate"><button onclick="bookNow()">Send Booking Interest</button><p id="bookMsg"></p></div>
-<footer>© 2026 Golden Hours — Created by <b>Matlou Anthea Mathekga</b></footer>
+<header style="background:linear-gradient(180deg,#3A1F00,#7A3A00);padding:30px;text-align:center">
+<div style="text-align:center">
+<div style="display:inline-block;width:90px;height:90px;border-radius:50%;background:linear-gradient(180deg,#FFC93C,#FF9A00);color:#2B1A0A;line-height:90px;font-size:38px;font-weight:900;font-family:Arial;box-shadow:0 4px 12px rgba(0,0,0,0.25);border:3px solid #fff">GH</div>
+<div style="font-size:24px;font-weight:900;letter-spacing:4px;color:#fff;margin-top:8px">GOLDEN HOURS</div>
+<div style="font-size:11px;letter-spacing:3px;color:#FFD98A">RESTAURANT • SPA • ADVENTURE</div>
+</div>
+<p style="color:#FFD98A;margin:10px 0 0">WE BRING THE CROWD WHEN IT'S QUIET</p>
+</header>
+<div class="card" style="max-width:420px;margin:20px auto;text-align:center">
+<h2>Welcome to Golden Hours</h2>
+<p>Login or Create Account to Continue</p>
+<button style="width:100%;margin:8px 0" onclick="window.location.href='login-customer.html'">👤 Customer - Login / Register</button>
+<button style="width:100%;margin:8px 0;background:#FFF0D0;color:#3A1F00;border:1px solid #FFD98A" onclick="window.location.href='login-business.html'">🏪 Business - Login / Register</button>
+<button style="width:100%;margin:8px 0;background:#3A1F00;color:white" onclick="window.location.href='login-admin.html'">🔐 Admin - Login</button>
+<hr>
+<p>New here? No account yet?</p>
+<button style="width:100%;background:#fff;color:#3A1F00;border:1px solid #FFD98A" onclick="window.location.href='register.html'">✨ Create New Account</button>
+<hr>
+<p><a href="about.html">About Golden Hours →</a> | <a href="contact.html">Contact Us →</a></p>
+<button onclick="installApp()" style="width:100%;margin-top:10px">📲 Download Golden Hours App</button>
+<p id="installMsg" style="font-size:12px"></p>
+</div>
+<footer style="background:linear-gradient(180deg,#3A1F00,#2B1A0A);color:white;text-align:center;padding:15px">© 2026 Golden Hours<br>Created by <b style="color:#FFC93C">Golden Hours Team</b></footer>
 <script>
-let packages=["Golden Breakfast","Early Dinner Special","Spa & Jacuzzi","Cableway Adventure","Golden Drinks Special"];
-function bookPkg(i){ document.getElementById('packageSelect').value=i; window.scrollTo(0,document.body.scrollHeight); }
-function bookNow(){ let name=document.getElementById('custName').value; let date=document.getElementById('bookDate').value; if(!name||!date){alert('Fill name and date');return;} let b=JSON.parse(localStorage.getItem('gh_bookings')||'[]'); b.push({name:name,phone:document.getElementById('custPhone').value,pkg:document.getElementById('packageSelect').value,date:date}); localStorage.setItem('gh_bookings',JSON.stringify(b)); document.getElementById('bookMsg').innerText="Thank you "+name+"! We got your interest for "+packages[document.getElementById('packageSelect').value]; }
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js'); }
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); deferredPrompt=e; document.getElementById('installMsg').innerText='App ready to install! Click Download above.'; });
+function installApp(){
+  if(deferredPrompt){ deferredPrompt.prompt(); deferredPrompt.userChoice.then(r=>{ if(r.outcome==='accepted'){ document.getElementById('installMsg').innerText='Thank you! App installed!'; } deferredPrompt=null; }); }
+  else { document.getElementById('installMsg').innerText='On Android: Tap ⋮ (3 dots) > Add to Home Screen / Install App. On iPhone: Tap Share ⬆️ > Add to Home Screen.'; }
+}
 </script>
 </body>
 </html>
