@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html>
-<head><title>Golden Hours - Login / Register</title><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="style.css"></head>
+<head><title>Golden Hours - Login / Register</title><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#3A1F00"><link rel="stylesheet" href="style.css"></head>
 <body>
 <header style="background:linear-gradient(180deg,#3A1F00,#7A3A00);padding:30px;text-align:center">
 <div style="text-align:center">
@@ -21,7 +21,18 @@
 <button style="width:100%;background:#fff;color:#3A1F00;border:1px solid #FFD98A" onclick="window.location.href='register.html'">✨ Create New Account</button>
 <hr>
 <p><a href="about.html">About Golden Hours →</a> | <a href="contact.html">Contact Us →</a></p>
+<button onclick="installApp()" style="width:100%;margin-top:10px">📲 Download Golden Hours App</button>
+<p id="installMsg" style="font-size:12px"></p>
 </div>
 <footer style="background:linear-gradient(180deg,#3A1F00,#2B1A0A);color:white;text-align:center;padding:15px">© 2026 Golden Hours<br>Created by <b style="color:#FFC93C">Golden Hours Team</b></footer>
+<script>
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js'); }
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); deferredPrompt=e; document.getElementById('installMsg').innerText='App ready to install! Click Download above.'; });
+function installApp(){
+  if(deferredPrompt){ deferredPrompt.prompt(); deferredPrompt.userChoice.then(r=>{ if(r.outcome==='accepted'){ document.getElementById('installMsg').innerText='Thank you! App installed!'; } deferredPrompt=null; }); }
+  else { document.getElementById('installMsg').innerText='On Android: Tap ⋮ (3 dots) > Add to Home Screen / Install App. On iPhone: Tap Share ⬆️ > Add to Home Screen.'; }
+}
+</script>
 </body>
 </html>
